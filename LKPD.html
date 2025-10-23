@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 Game Tarik ke Kotak - Mesin Cerdas vs Non Cerdas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+      margin: 0;
+      padding: 0;
+      color: #333;
+      overflow-x: hidden;
+    }
+    header {
+      background: #81c784;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5em;
+      border-bottom: 5px solid #66bb6a;
+      position: relative;
+    }
+    .music-toggle {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: #4caf50;
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 0.9em;
+    }
+    .music-toggle:hover {
+      background: #66bb6a;
+    }
+    .container {
+      max-width: 95%;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 {
+      color: #388e3c;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+    p {
+      color: #555;
+      font-size: 1em;
+    }
+    .drop-area {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .drop-zone {
+      width: 45%;
+      min-height: 200px;
+      border: 3px dashed #81c784;
+      border-radius: 20px;
+      background: #f1f8e9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #388e3c;
+      font-size: 1em;
+      padding: 10px;
+    }
+    .drop-zone.over {
+      background: #c8e6c9;
+      border-color: #4caf50;
+    }
+    .draggables {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .draggable {
+      width: 120px;
+      height: 45px;
+      background: #aed581;
+      border-radius: 15px;
+      border: 2px solid #66bb6a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      font-size: 0.9em;
+      transition: 0.3s;
+      color: #2e7d32;
+      font-weight: bold;
+      touch-action: none;
+    }
+    .draggable.dragging {
+      opacity: 0.5;
+      transform: scale(1.1);
+    }
+    .btn {
+      padding: 10px 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 30px;
+      background: #4caf50;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.2s, background 0.2s;
+      outline: none;
+    }
+    .btn:hover {
+      background: #66bb6a;
+      transform: scale(1.05);
+    }
+    .result {
+      font-weight: bold;
+      color: #2e7d32;
+      margin-top: 15px;
+      font-size: 1em;
+      min-height: 30px;
+    }
+    .kids-img {
+      width: 100%;
+      border-radius: 20px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🌳 Game Tarik ke Kotak - Mesin Cerdas vs Non Cerdas 🎠
+    <button class="music-toggle" id="musicToggle">🔈 Musik: Nyala</button>
+  </header>
+
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9b3b1b9b7a.mp3?filename=happy-kids-112191.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <img src="https://cdn.pixabay.com/photo/2017/01/31/13/14/children-2029371_1280.png" alt="Kids Playing" class="kids-img">
+    <h2>Yuk, Tarik Benda ke Kotak yang Tepat!</h2>
+    <p>Kelompokkan benda ke dalam kotak <b>Mesin Cerdas</b> atau <b>Non Cerdas</b> 🌈</p>
+
+    <div class="draggables" id="draggables">
+      <div class="draggable" draggable="true" data-type="cerdas">📱 Handphone</div>
+      <div class="draggable" draggable="true" data-type="non">📻 Radio</div>
+      <div class="draggable" draggable="true" data-type="cerdas">🤖 Robot</div>
+      <div class="draggable" draggable="true" data-type="non">💡 Lampu</div>
+      <div class="draggable" draggable="true" data-type="cerdas">🚗 Mobil Pintar</div>
+      <div class="draggable" draggable="true" data-type="non">🪑 Kursi</div>
+      <div class="draggable" draggable="true" data-type="cerdas">🧠 Komputer</div>
+      <div class="draggable" draggable="true" data-type="non">🍳 Kompor</div>
+      <div class="draggable" draggable="true" data-type="cerdas">⌚ Smartwatch</div>
+      <div class="draggable" draggable="true" data-type="non">📺 TV Tabung</div>
+    </div>
+
+    <div class="drop-area">
+      <div class="drop-zone" id="cerdas">🤖 Mesin Cerdas</div>
+      <div class="drop-zone" id="non">🧺 Non Cerdas</div>
+    </div>
+
+    <button class="btn" onclick="checkAnswers()">Lihat Hasil 🌟</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const draggables = document.querySelectorAll('.draggable');
+    const dropZones = document.querySelectorAll('.drop-zone');
+    const result = document.getElementById('result');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicPlaying = true;
+    let grouped = { cerdas: [], non: [] };
+
+    // Desktop drag
+    draggables.forEach(item => {
+      item.addEventListener('dragstart', () => item.classList.add('dragging'));
+      item.addEventListener('dragend', () => item.classList.remove('dragging'));
+    });
+
+    dropZones.forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        e.preventDefault();
+        zone.classList.add('over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('over');
+        const dragged = document.querySelector('.dragging');
+        if (dragged) {
+          zone.appendChild(dragged);
+          grouped[zone.id].push(dragged.textContent.trim());
+        }
+      });
+    });
+
+    // Mobile touch support
+    draggables.forEach(item => {
+      item.addEventListener('touchstart', e => {
+        item.classList.add('dragging');
+      });
+      item.addEventListener('touchmove', e => {
+        const touch = e.touches[0];
+        const element = document.elementFromPoint(touch.clientX, touch.clientY);
+        dropZones.forEach(zone => zone.classList.remove('over'));
+        const dropZone = element?.closest('.drop-zone');
+        if (dropZone) dropZone.classList.add('over');
+      });
+      item.addEventListener('touchend', e => {
+        const touch = e.changedTouches[0];
+        const element = document.elementFromPoint(touch.clientX, touch.clientY);
+        const dropZone = element?.closest('.drop-zone');
+        if (dropZone) {
+          dropZone.appendChild(item);
+          grouped[dropZone.id].push(item.textContent.trim());
+        }
+        dropZones.forEach(zone => zone.classList.remove('over'));
+        item.classList.remove('dragging');
+      });
+    });
+
+    function checkAnswers() {
+      const correct = {
+        cerdas: ["📱 Handphone", "🤖 Robot", "🚗 Mobil Pintar", "🧠 Komputer", "⌚ Smartwatch"],
+        non: ["📻 Radio", "💡 Lampu", "🪑 Kursi", "🍳 Kompor", "📺 TV Tabung"]
+      };
+
+      let score = 0;
+      let wrongItems = [];
+
+      for (let type in correct) {
+        correct[type].forEach(item => {
+          if (grouped[type].includes(item)) {
+            score++;
+          } else {
+            wrongItems.push(item);
+          }
+        });
+      }
+
+      let feedback = `🎉 Kamu berhasil mengelompokkan ${score} dari 10 benda dengan benar!<br><br>`;
+      if (wrongItems.length > 0) {
+        feedback += `❌ Benda yang salah tempat: ${wrongItems.join(", ")}.<br><br>`;
+        feedback += `<b>Penjelasan:</b><br>
+        - <b>Mesin Cerdas</b>: benda yang bisa berpikir, belajar, atau menyesuaikan diri (contoh: robot, komputer, smartwatch).<br>
+        - <b>Non Cerdas</b>: benda yang hanya bekerja sesuai perintah tanpa berpikir (contoh: kursi, lampu, radio).<br><br>
+        🌈 Coba lagi supaya makin jago membedakan benda cerdas dan non cerdas!`;
+      } else {
+        feedback += `🌟 Hebat! Semua benda kamu kelompokkan dengan benar!`;
+      }
+
+      result.innerHTML = feedback;
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicToggle.textContent = "🔇 Musik: Mati";
+      } else {
+        bgMusic.play();
+        musicToggle.textContent = "🔈 Musik: Nyala";
+      }
+      musicPlaying = !musicPlaying;
+    });
+  </script>
+</body>
+</html>
